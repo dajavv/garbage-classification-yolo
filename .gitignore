@@ -1,0 +1,28 @@
+# 数据集：体积过大且可公开下载，不纳入版本控制
+class/classification/
+class/classification_clean/
+class/classification_balanced/
+毕设数据集/
+
+# Ultralytics 第三方源码（AGPL-3.0），只在本地安装使用
+ultralytics-main/
+
+# 模型权重与备份
+*.pt
+*.onnx
+备份_weights/
+
+# 运行日志与缓存
+*.log
+*.tmp
+.pipcache/
+__pycache__/
+*.pyc
+.venv/
+
+# 演示程序运行时产物
+demo/settings.json
+demo/批量识别结果_*.csv
+
+# Office 临时文件
+~$*
