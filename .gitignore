@@ -7,10 +7,12 @@ class/classification_balanced/
 # Ultralytics 第三方源码（AGPL-3.0），只在本地安装使用
 ultralytics-main/
 
-# 模型权重与备份
+# 模型权重与备份（只放行 weights/ 下两份对照实验权重）
 *.pt
 *.onnx
 备份_weights/
+!weights/
+!weights/*.pt
 
 # 运行日志与缓存
 *.log

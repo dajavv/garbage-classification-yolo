@@ -30,7 +30,7 @@ E2 是负结果：加权只改变决策代价、不改变特征可分性，可�
 
 数据核查结论：0 张损坏、0 组重复、0 组跨划分泄漏；747 张格式异常图像（RGBA 723、EXIF 方向 14、MPO 6、CMYK 2、GIF 2）需重编码，其中 723 张透明底电商图按 alpha 合成纯白背景。
 
-原始图像与预处理后的图像目录体积约 1.37 GB，**未纳入本仓库**，需要自行从天池下载后按 `experiments/preprocess_dataset.py` 处理。
+原始图像与预处理后的图像目录体积约 1.37 GB，**未纳入本仓库**，需要自行从天池下载后按 `class/preprocess_dataset.py` 处理。
 
 ## 环境
 
@@ -63,6 +63,9 @@ class/                                  实验脚本、核查报告与评估结�
   run_experiments.ps1 等                 训练编排脚本（含断点续跑）
   实验记录.md                             全部实验数值与踩坑记录
   数据集评估与毕设方案.md                  选题与实验设计
+weights/                                 两组对照实验的最优权重（各 3.06 MB）
+  baseline_best.pt                       E1 基线，测试准确率 96.28%
+  cls_pw1_best.pt                        E2 类别加权，测试准确率 93.89%
 results/
   baseline/                              E1：args.yaml、results.csv、results.png、混淆矩阵
   cls_pw1/                               E2：同上
@@ -81,7 +84,9 @@ results/
 
 5. 类别加权对照：同上，追加 `cls_pw=<按类别频率反比设置的权重>`，`name=cls_pw1`。
 6. 逐类评估：`python class/eval_per_class.py --weights runs/baseline/weights/best.pt`。
-7. 运行演示程序：`demo/启动演示.bat`（需把 `best.pt` 放到 `runs/<name>/weights/`）。
+7. 运行演示程序：把 `weights/baseline_best.pt` 复制到 `ultralytics-main/runs/baseline/weights/best.pt`、`weights/cls_pw1_best.pt` 复制到 `ultralytics-main/runs/cls_pw1/weights/best.pt`，再双击 `demo/启动演示.bat`（程序扫描 `runs/*/weights/best.pt` 生成模型下拉框，所以目录名必须保持 `baseline`、`cls_pw1`）。
+
+不训练也能直接验证：仓库已带两组权重，只做步骤 2、7 即可跑起演示程序，识别结果与论文第 7 章一致。
 
 本仓库已附带两组实验的 `results.csv`、训练曲线与混淆矩阵（见 `results/`），可直接对照论文第 4、5 章的数值。
 
@@ -93,6 +98,6 @@ results/
 
 ## 说明
 
-- 本仓库不含数据集与模型权重（`*.pt` 体积与分发许可原因），按上面的步骤可完整复现。
+- 本仓库不含数据集（原始与清洗后的图像共 1.37 GB），但**包含两组对照实验的最优权重** `weights/*.pt`，可直接跑演示程序复现论文中的识别效果。
 - 训练框架为 Ultralytics（AGPL-3.0），本仓库仅调用其 API，未修改或再分发其源码。
 - 论文中的插图（图 3-1、图 6-1）由脚本绘制，混淆矩阵与训练曲线来自 `runs/` 下的实际产物。
